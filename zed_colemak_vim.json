@@ -1,0 +1,1802 @@
+[
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "u": [
+        "vim::PushObject",
+        {
+          "around": false
+        }
+      ],
+      "a": [
+        "vim::PushObject",
+        {
+          "around": true
+        }
+      ],
+      "left": "vim::Left",
+      "h": "vim::Left",
+      "backspace": "vim::WrappingLeft",
+      "down": "vim::Down",
+      "ctrl-n": "vim::Down",
+      "n": "vim::Down",
+      "ctrl-m": "vim::NextLineStart",
+      "+": "vim::NextLineStart",
+      "enter": "vim::NextLineStart",
+      "-": "vim::PreviousLineStart",
+      "shift-tab": "vim::Tab",
+      "tab": "vim::Tab",
+      "up": "vim::Up",
+      "e": "vim::Up",
+      "right": "vim::Right",
+      "i": "vim::Right",
+      "space": "vim::WrappingRight",
+      "end": "vim::EndOfLine",
+      "$": "vim::EndOfLine",
+      "^": "vim::FirstNonWhitespace",
+      "_": "vim::StartOfLineDownward",
+      "d _": "vim::EndOfLineDownward",
+      "shift-d": "vim::EndOfDocument",
+      "{": "vim::StartOfParagraph",
+      "}": "vim::EndOfParagraph",
+      "(": "vim::SentenceBackward",
+      ")": "vim::SentenceForward",
+      "|": "vim::GoToColumn",
+      "w": "vim::NextWordStart",
+      "f": "vim::NextWordEnd",
+      "b": "vim::PreviousWordStart",
+      "d f": "vim::PreviousWordEnd",
+      "shift-w": [
+        "vim::NextWordStart",
+        {
+          "ignore_punctuation": true
+        }
+      ],
+      "shift-f": [
+        "vim::NextWordEnd",
+        {
+          "ignore_punctuation": true
+        }
+      ],
+      "shift-b": [
+        "vim::PreviousWordStart",
+        {
+          "ignore_punctuation": true
+        }
+      ],
+      "d shift-f": [
+        "vim::PreviousWordEnd",
+        {
+          "ignore_punctuation": true
+        }
+      ],
+      "/": "vim::Search",
+      "d /": "pane::DeploySearch",
+      "?": [
+        "vim::Search",
+        {
+          "backwards": true
+        }
+      ],
+      "*": "vim::MoveToNext",
+      "#": "vim::MoveToPrevious",
+      "k": "vim::MoveToNextMatch",
+      "shift-k": "vim::MoveToPreviousMatch",
+      "%": [
+        "vim::Matching",
+        {
+          "match_quotes": true
+        }
+      ],
+      "t": [
+        "vim::PushFindForward",
+        {
+          "before": false,
+          "multiline": false
+        }
+      ],
+      "g": [
+        "vim::PushFindForward",
+        {
+          "before": true,
+          "multiline": false
+        }
+      ],
+      "shift-t": [
+        "vim::PushFindBackward",
+        {
+          "after": false,
+          "multiline": false
+        }
+      ],
+      "shift-g": [
+        "vim::PushFindBackward",
+        {
+          "after": true,
+          "multiline": false
+        }
+      ],
+      "m": "vim::PushMark",
+      "'": [
+        "vim::PushJump",
+        {
+          "line": true
+        }
+      ],
+      "`": [
+        "vim::PushJump",
+        {
+          "line": false
+        }
+      ],
+      "o": "vim::RepeatFind",
+      ",": "vim::RepeatFindReversed",
+      "ctrl-y": "pane::GoBack",
+      "ctrl-u": "pane::GoForward",
+      "ctrl-]": "editor::GoToDefinition",
+      "ctrl-g": "pane::GoToOlderTag",
+      "escape": "vim::SwitchToNormalMode",
+      "ctrl-[": "vim::SwitchToNormalMode",
+      "v": "vim::ToggleVisual",
+      "shift-v": "vim::ToggleVisualLine",
+      "ctrl-d": "vim::ShowLocation",
+      "ctrl-v": "vim::ToggleVisualBlock",
+      "ctrl-q": "vim::ToggleVisualBlock",
+      "shift-e": "editor::Hover",
+      "shift-p": "vim::ToggleReplace",
+      "0": "vim::StartOfLine",
+      "home": "vim::StartOfLine",
+      "ctrl-t": "vim::PageDown",
+      "pagedown": "vim::PageDown",
+      "ctrl-b": "vim::PageUp",
+      "pageup": "vim::PageUp",
+      "ctrl-s": "vim::ScrollDown",
+      "ctrl-l": "vim::ScrollUp",
+      "ctrl-f": "vim::LineDown",
+      "ctrl-j": "vim::LineUp",
+      "d shift-p": "vim::PushReplaceWithRegister",
+      "d p k": "editor::Rename",
+      "d p p": "editor::FindAllReferences",
+      "d p u": "editor::GoToImplementation",
+      "d p a": "editor::ToggleCodeActions",
+      "d d": "vim::StartOfDocument",
+      "d h": "editor::Hover",
+      "d B": "editor::BlameHover",
+      "d s": "editor::GoToDefinition",
+      "d shift-s": "editor::GoToDeclaration",
+      "d j": "editor::GoToTypeDefinition",
+      "d shift-u": "editor::GoToImplementation",
+      "d x": "editor::OpenUrl",
+      "d t": "editor::OpenSelectedFilename",
+      "d k": "vim::SelectNextMatch",
+      "d shift-k": "vim::SelectPreviousMatch",
+      "d i": "vim::SelectNext",
+      "d shift-i": "vim::SelectPrevious",
+      "d >": [
+        "editor::SelectNext",
+        {
+          "replace_newest": true
+        }
+      ],
+      "d <": [
+        "editor::SelectPrevious",
+        {
+          "replace_newest": true
+        }
+      ],
+      "d a": "editor::SelectAllMatches",
+      "d r": "outline::Toggle",
+      "d shift-y": "outline::Toggle",
+      "d shift-r": "project_symbols::Toggle",
+      "d .": "editor::ToggleCodeActions",
+      "d shift-a": "editor::FindAllReferences",
+      "d space": "editor::OpenExcerpts",
+      "d *": [
+        "vim::MoveToNext",
+        {
+          "partial_word": true
+        }
+      ],
+      "d #": [
+        "vim::MoveToPrevious",
+        {
+          "partial_word": true
+        }
+      ],
+      "d n": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ],
+      "d down": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ],
+      "d e": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ],
+      "d up": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ],
+      "d $": [
+        "vim::EndOfLine",
+        {
+          "display_lines": true
+        }
+      ],
+      "d end": [
+        "vim::EndOfLine",
+        {
+          "display_lines": true
+        }
+      ],
+      "d 0": [
+        "vim::StartOfLine",
+        {
+          "display_lines": true
+        }
+      ],
+      "d home": [
+        "vim::StartOfLine",
+        {
+          "display_lines": true
+        }
+      ],
+      "d shift-m": [
+        "vim::MiddleOfLine",
+        {
+          "display_lines": true
+        }
+      ],
+      "d ^": [
+        "vim::FirstNonWhitespace",
+        {
+          "display_lines": true
+        }
+      ],
+      "d v": "vim::RestoreVisualSelection",
+      "d ]": "editor::GoToDiagnostic",
+      "d [": "editor::GoToPreviousDiagnostic",
+      "d u": "vim::InsertAtPrevious",
+      "d ,": "vim::ChangeListNewer",
+      "d o": "vim::ChangeListOlder",
+      "shift-h": "vim::WindowTop",
+      "shift-m": "vim::WindowMiddle",
+      "shift-i": "vim::WindowBottom",
+      "q": "vim::ToggleRecord",
+      "shift-q": "vim::ReplayLastRecording",
+      "@": "vim::PushReplayRegister",
+      "z enter": [
+        "workspace::SendKeystrokes",
+        "z t ^"
+      ],
+      "z -": [
+        "workspace::SendKeystrokes",
+        "z b ^"
+      ],
+      "z ^": [
+        "workspace::SendKeystrokes",
+        "shift-h k z b ^"
+      ],
+      "z +": [
+        "workspace::SendKeystrokes",
+        "shift-l j z t ^"
+      ],
+      "z g": "editor::ScrollCursorTop",
+      "z z": "editor::ScrollCursorCenter",
+      "z .": [
+        "workspace::SendKeystrokes",
+        "z z ^"
+      ],
+      "z b": "editor::ScrollCursorBottom",
+      "z a": "editor::ToggleFold",
+      "z shift-a": "editor::ToggleFoldRecursive",
+      "z c": "editor::Fold",
+      "z shift-c": "editor::FoldRecursive",
+      "z y": "editor::UnfoldLines",
+      "z shift-y": "editor::UnfoldRecursive",
+      "z t": "editor::FoldSelectedRanges",
+      "z shift-m": "editor::FoldAll",
+      "z shift-p": "editor::UnfoldAll",
+      "z i": "vim::ColumnRight",
+      "z h": "vim::ColumnLeft",
+      "z shift-i": "vim::HalfPageRight",
+      "z shift-h": "vim::HalfPageLeft",
+      "shift-z shift-q": [
+        "pane::CloseActiveItem",
+        {
+          "save_intent": "skip"
+        }
+      ],
+      "shift-z shift-z": [
+        "pane::CloseActiveItem",
+        {
+          "save_intent": "save_all"
+        }
+      ],
+      "1": [
+        "vim::Number",
+        1
+      ],
+      "2": [
+        "vim::Number",
+        2
+      ],
+      "3": [
+        "vim::Number",
+        3
+      ],
+      "4": [
+        "vim::Number",
+        4
+      ],
+      "5": [
+        "vim::Number",
+        5
+      ],
+      "6": [
+        "vim::Number",
+        6
+      ],
+      "7": [
+        "vim::Number",
+        7
+      ],
+      "8": [
+        "vim::Number",
+        8
+      ],
+      "9": [
+        "vim::Number",
+        9
+      ],
+      "ctrl-w s": "editor::GoToDefinitionSplit",
+      "ctrl-w d s": "editor::GoToDefinitionSplit",
+      "ctrl-w ]": "editor::GoToDefinitionSplit",
+      "ctrl-w ctrl-]": "editor::GoToDefinitionSplit",
+      "ctrl-w shift-s": "editor::GoToTypeDefinitionSplit",
+      "ctrl-w d shift-s": "editor::GoToTypeDefinitionSplit",
+      "ctrl-w space": "editor::OpenExcerptsSplit",
+      "ctrl-w d space": "editor::OpenExcerptsSplit",
+      "ctrl-^": "pane::AlternateFile",
+      ".": "vim::Repeat"
+    }
+  },
+  {
+    "context": "vim_mode == normal || vim_mode == visual || vim_mode == operator",
+    "bindings": {
+      "] ]": "vim::NextSectionStart",
+      "] [": "vim::NextSectionEnd",
+      "[ [": "vim::PreviousSectionStart",
+      "[ ]": "vim::PreviousSectionEnd",
+      "] m": "vim::NextMethodStart",
+      "] shift-m": "vim::NextMethodEnd",
+      "[ m": "vim::PreviousMethodStart",
+      "[ shift-m": "vim::PreviousMethodEnd",
+      "[ *": "vim::PreviousComment",
+      "[ /": "vim::PreviousComment",
+      "] *": "vim::NextComment",
+      "] /": "vim::NextComment",
+      "[ -": "vim::PreviousLesserIndent",
+      "[ +": "vim::PreviousGreaterIndent",
+      "[ =": "vim::PreviousSameIndent",
+      "] -": "vim::NextLesserIndent",
+      "] +": "vim::NextGreaterIndent",
+      "] =": "vim::NextSameIndent",
+      "] b": "pane::ActivateNextItem",
+      "[ b": "pane::ActivatePreviousItem",
+      "] shift-b": "pane::ActivateLastItem",
+      "[ shift-b": [
+        "pane::ActivateItem",
+        0
+      ],
+      "] space": "vim::InsertEmptyLineBelow",
+      "[ space": "vim::InsertEmptyLineAbove",
+      "[ f": "editor::MoveLineUp",
+      "] f": "editor::MoveLineDown",
+      "[ t": "workspace::FollowNextCollaborator",
+      "] t": "workspace::FollowNextCollaborator",
+      "] }": [
+        "vim::UnmatchedForward",
+        {
+          "char": "}"
+        }
+      ],
+      "[ {": [
+        "vim::UnmatchedBackward",
+        {
+          "char": "{"
+        }
+      ],
+      "] )": [
+        "vim::UnmatchedForward",
+        {
+          "char": ")"
+        }
+      ],
+      "[ (": [
+        "vim::UnmatchedBackward",
+        {
+          "char": "("
+        }
+      ],
+      "[ p": "vim::GoToPreviousReference",
+      "] p": "vim::GoToNextReference",
+      "[ x": "vim::SelectLargerSyntaxNode",
+      "] x": "vim::SelectSmallerSyntaxNode"
+    }
+  },
+  {
+    "context": "vim_mode == normal",
+    "bindings": {
+      "u": "vim::InsertBefore",
+      "a": "vim::InsertAfter",
+      "ctrl-[": "editor::Cancel",
+      ":": "command_palette::Toggle",
+      "c": "vim::PushChange",
+      "shift-c": "vim::ChangeToEndOfLine",
+      "s": "vim::PushDelete",
+      "delete": "vim::DeleteRight",
+      "d shift-n": "vim::JoinLinesNoWhitespace",
+      "j": "vim::PushYank",
+      "shift-j": "vim::YankLine",
+      "x": "vim::DeleteRight",
+      "shift-x": "vim::DeleteLeft",
+      "ctrl-a": "vim::Increment",
+      "ctrl-x": "vim::Decrement",
+      "ctrl-p": "vim::Redo",
+      ">": "vim::PushIndent",
+      "<": "vim::PushOutdent",
+      "=": "vim::PushAutoIndent",
+      "!": "vim::PushShellCommand",
+      "d l": "vim::PushLowercase",
+      "d shift-l": "vim::PushUppercase",
+      "d ~": "vim::PushOppositeCase",
+      "d ?": "vim::PushRot13",
+      "d w": "vim::PushRewrap",
+      "d q": "vim::PushRewrap",
+      "insert": "vim::InsertBefore",
+      "] s": "editor::GoToDiagnostic",
+      "[ s": "editor::GoToPreviousDiagnostic",
+      "] c": "editor::GoToHunk",
+      "[ c": "editor::GoToPreviousHunk",
+      "d c": "vim::PushToggleComments"
+    }
+  },
+  {
+    "context": "VimControl && VimCount",
+    "bindings": {
+      "0": [
+        "vim::Number",
+        0
+      ],
+      ":": "vim::CountCommand",
+      "%": "vim::GoToPercentage"
+    }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      ":": "vim::VisualCommand",
+      "l": "vim::ConvertToLowerCase",
+      "shift-l": "vim::ConvertToUpperCase",
+      "shift-y": "vim::OtherEnd",
+      "y": "vim::OtherEndRowAware",
+      "s": "vim::VisualDelete",
+      "x": "vim::VisualDelete",
+      "delete": "vim::VisualDelete",
+      "shift-s": "vim::VisualDeleteLine",
+      "shift-x": "vim::VisualDeleteLine",
+      "j": "vim::VisualYank",
+      "shift-j": "vim::VisualYankLine",
+      ";": "vim::Paste",
+      "shift-;": [
+        "vim::Paste",
+        {
+          "preserve_clipboard": true
+        }
+      ],
+      "c": "vim::Substitute",
+      "r": "vim::Substitute",
+      "shift-p": "vim::SubstituteLine",
+      "shift-r": "vim::SubstituteLine",
+      "~": "vim::ChangeCase",
+      "*": [
+        "vim::MoveToNext",
+        {
+          "partial_word": true
+        }
+      ],
+      "#": [
+        "vim::MoveToPrevious",
+        {
+          "partial_word": true
+        }
+      ],
+      "ctrl-a": "vim::Increment",
+      "ctrl-x": "vim::Decrement",
+      "d ctrl-a": [
+        "vim::Increment",
+        {
+          "step": true
+        }
+      ],
+      "d ctrl-x": [
+        "vim::Decrement",
+        {
+          "step": true
+        }
+      ],
+      "shift-u": "vim::InsertBefore",
+      "shift-a": "vim::InsertAfter",
+      "d shift-u": "vim::VisualInsertFirstNonWhiteSpace",
+      "d shift-a": "vim::VisualInsertEndOfLine",
+      "shift-n": "vim::JoinLines",
+      "d shift-n": "vim::JoinLinesNoWhitespace",
+      "p": "vim::PushReplace",
+      "ctrl-c": "vim::SwitchToNormalMode",
+      "ctrl-[": "vim::SwitchToNormalMode",
+      "escape": "vim::SwitchToNormalMode",
+      ">": "vim::Indent",
+      "<": "vim::Outdent",
+      "=": "vim::AutoIndent",
+      "!": "vim::ShellCommand",
+      "u": [
+        "vim::PushObject",
+        {
+          "around": false
+        }
+      ],
+      "a": [
+        "vim::PushObject",
+        {
+          "around": true
+        }
+      ],
+      "d shift-p": [
+        "vim::Paste",
+        {
+          "preserve_clipboard": true
+        }
+      ],
+      "d c": "vim::ToggleComments",
+      "d q": "vim::Rewrap",
+      "d w": "vim::Rewrap",
+      "d ?": "vim::ConvertToRot13",
+      "\"": "vim::PushRegister"
+    }
+  },
+  {
+    "context": "vim_mode == helix_select",
+    "bindings": {
+      "v": "vim::NormalBefore",
+      "o": "vim::HelixCollapseSelection",
+      "~": "vim::ChangeCase",
+      "ctrl-a": "vim::Increment",
+      "ctrl-x": "vim::Decrement",
+      "shift-n": "vim::JoinLines",
+      "u": "vim::InsertBefore",
+      "a": "vim::InsertAfter",
+      "y": "vim::InsertLineBelow",
+      "shift-y": "vim::InsertLineAbove",
+      ";": "vim::Paste",
+      "l": "vim::Undo",
+      "p": "vim::PushReplace",
+      "r": "vim::Substitute",
+      "ctrl-pageup": "pane::ActivatePreviousItem",
+      "ctrl-pagedown": "pane::ActivateNextItem",
+      ".": "vim::Repeat",
+      "alt-.": "vim::RepeatFind"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "ctrl-c": "vim::NormalBefore",
+      "ctrl-[": "vim::NormalBefore",
+      "escape": "vim::NormalBefore",
+      "ctrl-x": null,
+      "ctrl-x ctrl-y": "editor::ShowCompletions",
+      "ctrl-x ctrl-a": "assistant::InlineAssist",
+      "ctrl-x ctrl-c": "editor::ShowEditPrediction",
+      "ctrl-x ctrl-i": "editor::ToggleCodeActions",
+      "ctrl-x ctrl-z": "editor::Cancel",
+      "ctrl-x ctrl-f": "vim::LineDown",
+      "ctrl-x ctrl-j": "vim::LineUp",
+      "ctrl-w": [
+        "editor::DeleteToPreviousWordStart",
+        {
+          "ignore_newlines": false,
+          "ignore_brackets": false
+        }
+      ],
+      "ctrl-l": "editor::DeleteToBeginningOfLine",
+      "ctrl-g": "vim::Indent",
+      "ctrl-s": "vim::Outdent",
+      "ctrl-j": "vim::InsertFromAbove",
+      "ctrl-f": "vim::InsertFromBelow",
+      "ctrl-e": [
+        "vim::PushDigraph",
+        {}
+      ],
+      "ctrl-v": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-shift-v": "editor::Paste",
+      "ctrl-q": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-shift-q": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-p": "vim::PushRegister",
+      "insert": "vim::ToggleReplace",
+      "ctrl-y": "vim::TemporaryNormal",
+      "ctrl-r": "editor::ShowSignatureHelp"
+    }
+  },
+  {
+    "context": "showing_completions",
+    "bindings": {
+      "ctrl-s": "vim::ScrollDown",
+      "ctrl-l": "vim::ScrollUp",
+      "ctrl-f": "vim::LineDown",
+      "ctrl-j": "vim::LineUp"
+    }
+  },
+  {
+    "context": "(vim_mode == normal || vim_mode == helix_normal) && !menu",
+    "bindings": {
+      "escape": "editor::Cancel",
+      "shift-s": "vim::DeleteToEndOfLine",
+      "shift-n": "vim::JoinLines",
+      "shift-j": "vim::YankLine",
+      "shift-u": "vim::InsertFirstNonWhitespace",
+      "shift-a": "vim::InsertEndOfLine",
+      "y": "vim::InsertLineBelow",
+      "shift-y": "vim::InsertLineAbove",
+      "~": "vim::ChangeCase",
+      "ctrl-a": "vim::Increment",
+      "ctrl-x": "vim::Decrement",
+      ";": "vim::Paste",
+      "shift-;": [
+        "vim::Paste",
+        {
+          "before": true
+        }
+      ],
+      "l": "vim::Undo",
+      "shift-l": "vim::UndoLastLine",
+      "p": "vim::PushReplace",
+      "r": "vim::Substitute",
+      "shift-r": "vim::SubstituteLine",
+      "\"": "vim::PushRegister",
+      "ctrl-pagedown": "pane::ActivateNextItem",
+      "ctrl-pageup": "pane::ActivatePreviousItem"
+    }
+  },
+  {
+    "context": "VimControl && vim_mode == helix_normal && !menu",
+    "bindings": {
+      "n": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ],
+      "down": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ],
+      "e": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ],
+      "up": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ],
+      "d n": "vim::Down",
+      "d down": "vim::Down",
+      "d e": "vim::Up",
+      "d up": "vim::Up",
+      "escape": "vim::SwitchToHelixNormalMode",
+      "u": "vim::HelixInsert",
+      "a": "vim::HelixAppend",
+      "shift-a": "vim::HelixInsertEndOfLine",
+      "ctrl-[": "editor::Cancel"
+    }
+  },
+  {
+    "context": "vim_mode == helix_select && !menu",
+    "bindings": {
+      "escape": "vim::SwitchToHelixNormalMode"
+    }
+  },
+  {
+    "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+    "bindings": {
+      "h": "vim::WrappingLeft",
+      "left": "vim::WrappingLeft",
+      "i": "vim::WrappingRight",
+      "right": "vim::WrappingRight",
+      "g": [
+        "vim::PushFindForward",
+        {
+          "before": true,
+          "multiline": true
+        }
+      ],
+      "t": [
+        "vim::PushFindForward",
+        {
+          "before": false,
+          "multiline": true
+        }
+      ],
+      "shift-g": [
+        "vim::PushFindBackward",
+        {
+          "after": true,
+          "multiline": true
+        }
+      ],
+      "shift-t": [
+        "vim::PushFindBackward",
+        {
+          "after": false,
+          "multiline": true
+        }
+      ],
+      "alt-.": "vim::RepeatFind",
+      "shift-p": "editor::Paste",
+      "`": "vim::ConvertToLowerCase",
+      "alt-`": "vim::ConvertToUpperCase",
+      "insert": "vim::InsertBefore",
+      "shift-l": "editor::Redo",
+      "ctrl-p": "vim::Redo",
+      "j": "vim::HelixYank",
+      ";": "vim::HelixPaste",
+      "shift-;": [
+        "vim::HelixPaste",
+        {
+          "before": true
+        }
+      ],
+      ">": "vim::Indent",
+      "<": "vim::Outdent",
+      "=": "vim::AutoIndent",
+      "s": "vim::HelixDelete",
+      "alt-s": "editor::Delete",
+      "c": "vim::HelixSubstitute",
+      "alt-c": "vim::HelixSubstituteNoYank",
+      "r": "vim::HelixSelectRegex",
+      "alt-r": [
+        "editor::SplitSelectionIntoLines",
+        {
+          "keep_selections": true
+        }
+      ],
+      "o": "vim::HelixCollapseSelection",
+      "alt-o": "vim::OtherEnd",
+      ",": "vim::HelixKeepNewestSelection",
+      "shift-c": "vim::HelixDuplicateBelow",
+      "alt-shift-c": "vim::HelixDuplicateAbove",
+      "%": "editor::SelectAll",
+      "x": "vim::HelixSelectLine",
+      "shift-x": "editor::SelectLine",
+      "ctrl-c": "editor::ToggleComments",
+      "alt-y": "editor::SelectLargerSyntaxNode",
+      "alt-u": "editor::SelectSmallerSyntaxNode",
+      "alt-;": "editor::SelectPreviousSyntaxNode",
+      "alt-k": "editor::SelectNextSyntaxNode",
+      "k": "vim::HelixSelectNext",
+      "shift-k": "vim::HelixSelectPrevious",
+      "d f": "vim::EndOfDocument",
+      "d h": "vim::StartOfLine",
+      "d i": "vim::EndOfLine",
+      "d r": "vim::FirstNonWhitespace",
+      "d g": "vim::WindowTop",
+      "d c": "vim::WindowMiddle",
+      "d b": "vim::WindowBottom",
+      "d p": "editor::FindAllReferences",
+      "d k": "pane::ActivateNextItem",
+      "shift-i": "pane::ActivateNextItem",
+      "d ;": "pane::ActivatePreviousItem",
+      "shift-h": "pane::ActivatePreviousItem",
+      "d .": "vim::HelixGotoLastModification",
+      "d y": "editor::ToggleSelectedDiffHunks",
+      "d shift-y": "git::ToggleStaged",
+      "d shift-p": "git::Restore",
+      "d l": "git::StageAndNext",
+      "d shift-l": "git::UnstageAndNext",
+      "space w v": "pane::SplitRight",
+      "space w r": "pane::SplitDown",
+      "space w h": "workspace::ActivatePaneLeft",
+      "space w n": "workspace::ActivatePaneDown",
+      "space w e": "workspace::ActivatePaneUp",
+      "space w i": "workspace::ActivatePaneRight",
+      "space w q": "pane::CloseActiveItem",
+      "space w p": "pane::SplitRight",
+      "space w s": "pane::SplitDown",
+      "space t": "file_finder::Toggle",
+      "space e": "editor::Hover",
+      "space r": "outline::Toggle",
+      "space shift-r": "project_symbols::Toggle",
+      "space s": "editor::GoToDiagnostic",
+      "space p": "editor::Rename",
+      "space a": "editor::ToggleCodeActions",
+      "space h": "editor::SelectAllMatches",
+      "space c": "editor::ToggleComments",
+      "space ;": "editor::Paste",
+      "space j": "editor::Copy",
+      "space /": "pane::DeploySearch",
+      ":": "command_palette::Toggle",
+      "m": "vim::PushHelixMatch",
+      "]": [
+        "vim::PushHelixNext",
+        {
+          "around": true
+        }
+      ],
+      "[": [
+        "vim::PushHelixPrevious",
+        {
+          "around": true
+        }
+      ],
+      "d q": "vim::PushRewrap",
+      "d w": "vim::PushRewrap"
+    }
+  },
+  {
+    "context": "vim_mode == insert && !(showing_code_actions || showing_completions)",
+    "bindings": {
+      "ctrl-;": "editor::ShowWordCompletions",
+      "ctrl-k": "editor::ShowWordCompletions"
+    }
+  },
+  {
+    "context": "(vim_mode == insert || vim_mode == normal) && showing_signature_help && !showing_completions",
+    "bindings": {
+      "ctrl-;": "editor::SignatureHelpPrevious",
+      "ctrl-k": "editor::SignatureHelpNext"
+    }
+  },
+  {
+    "context": "vim_mode == replace",
+    "bindings": {
+      "ctrl-c": "vim::NormalBefore",
+      "ctrl-[": "vim::NormalBefore",
+      "escape": "vim::NormalBefore",
+      "ctrl-e": [
+        "vim::PushDigraph",
+        {}
+      ],
+      "ctrl-v": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-shift-v": "editor::Paste",
+      "ctrl-q": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-shift-q": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "backspace": "vim::UndoReplace",
+      "tab": "vim::Tab",
+      "enter": "vim::Enter",
+      "insert": "vim::InsertBefore"
+    }
+  },
+  {
+    "context": "vim_mode == waiting",
+    "bindings": {
+      "tab": "vim::Tab",
+      "enter": "vim::Enter",
+      "ctrl-c": "vim::ClearOperators",
+      "ctrl-[": "vim::ClearOperators",
+      "escape": "vim::ClearOperators",
+      "ctrl-e": [
+        "vim::PushDigraph",
+        {}
+      ],
+      "ctrl-v": [
+        "vim::PushLiteral",
+        {}
+      ],
+      "ctrl-q": [
+        "vim::PushLiteral",
+        {}
+      ]
+    }
+  },
+  {
+    "context": "Editor && vim_mode == waiting && (vim_operator == ys || vim_operator == cs)",
+    "bindings": {
+      "escape": "vim::SwitchToNormalMode"
+    }
+  },
+  {
+    "context": "vim_mode == operator",
+    "bindings": {
+      "ctrl-c": "vim::ClearOperators",
+      "ctrl-[": "vim::ClearOperators",
+      "escape": "vim::ClearOperators",
+      "d c": "vim::Comment"
+    }
+  },
+  {
+    "context": "vim_operator == a || vim_operator == i || vim_operator == cs || vim_operator == helix_next || vim_operator == helix_previous",
+    "bindings": {
+      "w": "vim::Word",
+      "shift-w": [
+        "vim::Word",
+        {
+          "ignore_punctuation": true
+        }
+      ],
+      "g": "vim::Tag",
+      "r": "vim::Sentence",
+      ";": "vim::Paragraph",
+      "'": "vim::Quotes",
+      "`": "vim::BackQuotes",
+      "\"": "vim::DoubleQuotes",
+      "q": "vim::MiniQuotes",
+      "|": "vim::VerticalBars",
+      "(": [
+        "vim::Parentheses",
+        {
+          "opening": true
+        }
+      ],
+      ")": "vim::Parentheses",
+      "b": "vim::Parentheses",
+      "[": [
+        "vim::SquareBrackets",
+        {
+          "opening": true
+        }
+      ],
+      "]": "vim::SquareBrackets",
+      "p": "vim::SquareBrackets",
+      "{": [
+        "vim::CurlyBrackets",
+        {
+          "opening": true
+        }
+      ],
+      "}": "vim::CurlyBrackets",
+      "shift-b": "vim::CurlyBrackets",
+      "<": [
+        "vim::AngleBrackets",
+        {
+          "opening": true
+        }
+      ],
+      ">": "vim::AngleBrackets",
+      "a": "vim::Argument",
+      "u": "vim::IndentObj",
+      "shift-u": [
+        "vim::IndentObj",
+        {
+          "include_below": true
+        }
+      ],
+      "t": "vim::Method",
+      "c": "vim::Class",
+      "f": "vim::EntireFile"
+    }
+  },
+  {
+    "context": "vim_operator == helix_m",
+    "bindings": {
+      "m": [
+        "vim::Matching",
+        {
+          "match_quotes": true
+        }
+      ],
+      "r": "vim::PushHelixSurroundAdd",
+      "p": "vim::PushHelixSurroundReplace",
+      "s": "vim::PushHelixSurroundDelete"
+    }
+  },
+  {
+    "context": "vim_operator == helix_next",
+    "bindings": {
+      "z": "vim::NextSectionStart",
+      "shift-z": "vim::NextSectionEnd",
+      "*": "vim::NextComment",
+      "/": "vim::NextComment",
+      "-": "vim::NextLesserIndent",
+      "+": "vim::NextGreaterIndent",
+      "=": "vim::NextSameIndent",
+      "b": "pane::ActivateNextItem",
+      "shift-b": "pane::ActivateLastItem",
+      "x": "editor::SelectSmallerSyntaxNode",
+      "s": "editor::GoToDiagnostic",
+      "c": "editor::GoToHunk",
+      "space": "vim::InsertEmptyLineBelow"
+    }
+  },
+  {
+    "context": "vim_operator == helix_previous",
+    "bindings": {
+      "z": "vim::PreviousSectionStart",
+      "shift-z": "vim::PreviousSectionEnd",
+      "*": "vim::PreviousComment",
+      "/": "vim::PreviousComment",
+      "-": "vim::PreviousLesserIndent",
+      "+": "vim::PreviousGreaterIndent",
+      "=": "vim::PreviousSameIndent",
+      "b": "pane::ActivatePreviousItem",
+      "shift-b": [
+        "pane::ActivateItem",
+        0
+      ],
+      "x": "editor::SelectLargerSyntaxNode",
+      "s": "editor::GoToPreviousDiagnostic",
+      "c": "editor::GoToPreviousHunk",
+      "space": "vim::InsertEmptyLineAbove"
+    }
+  },
+  {
+    "context": "vim_operator == c",
+    "bindings": {
+      "c": "vim::CurrentLine",
+      "x": "vim::Exchange",
+      "s": "editor::Rename",
+      "r": [
+        "vim::PushChangeSurrounds",
+        {}
+      ]
+    }
+  },
+  {
+    "context": "vim_operator == d",
+    "bindings": {
+      "s": "vim::CurrentLine",
+      "r": "vim::PushDeleteSurrounds",
+      "v": "vim::PushForcedMotion",
+      "y": "editor::ToggleSelectedDiffHunks",
+      "shift-y": "git::ToggleStaged",
+      ";": "git::Restore",
+      "l": "git::StageAndNext",
+      "shift-l": "git::UnstageAndNext"
+    }
+  },
+  {
+    "context": "vim_operator == gu",
+    "bindings": {
+      "d l": "vim::CurrentLine",
+      "l": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == gU",
+    "bindings": {
+      "d shift-l": "vim::CurrentLine",
+      "shift-l": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == g~",
+    "bindings": {
+      "d ~": "vim::CurrentLine",
+      "~": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == g?",
+    "bindings": {
+      "d ?": "vim::CurrentLine",
+      "?": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == gq",
+    "bindings": {
+      "d q": "vim::CurrentLine",
+      "q": "vim::CurrentLine",
+      "d w": "vim::CurrentLine",
+      "w": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == y",
+    "bindings": {
+      "j": "vim::CurrentLine",
+      "v": "vim::PushForcedMotion",
+      "r": [
+        "vim::PushAddSurrounds",
+        {}
+      ]
+    }
+  },
+  {
+    "context": "vim_operator == ys",
+    "bindings": {
+      "r": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == >",
+    "bindings": {
+      ">": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == <",
+    "bindings": {
+      "<": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == eq",
+    "bindings": {
+      "=": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == sh",
+    "bindings": {
+      "!": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == gc",
+    "bindings": {
+      "c": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == gR",
+    "bindings": {
+      "p": "vim::CurrentLine",
+      "shift-p": "vim::CurrentLine"
+    }
+  },
+  {
+    "context": "vim_operator == cx",
+    "bindings": {
+      "x": "vim::CurrentLine",
+      "c": "vim::ClearExchange"
+    }
+  },
+  {
+    "context": "vim_mode == literal",
+    "bindings": {
+      "ctrl-@": [
+        "vim::Literal",
+        [
+          "ctrl-@",
+          "\u0000"
+        ]
+      ],
+      "ctrl-a": [
+        "vim::Literal",
+        [
+          "ctrl-a",
+          "\u0001"
+        ]
+      ],
+      "ctrl-b": [
+        "vim::Literal",
+        [
+          "ctrl-b",
+          "\u0002"
+        ]
+      ],
+      "ctrl-c": [
+        "vim::Literal",
+        [
+          "ctrl-c",
+          "\u0003"
+        ]
+      ],
+      "ctrl-s": [
+        "vim::Literal",
+        [
+          "ctrl-d",
+          "\u0004"
+        ]
+      ],
+      "ctrl-f": [
+        "vim::Literal",
+        [
+          "ctrl-e",
+          "\u0005"
+        ]
+      ],
+      "ctrl-t": [
+        "vim::Literal",
+        [
+          "ctrl-f",
+          "\u0006"
+        ]
+      ],
+      "ctrl-d": [
+        "vim::Literal",
+        [
+          "ctrl-g",
+          "\u0007"
+        ]
+      ],
+      "ctrl-h": [
+        "vim::Literal",
+        [
+          "ctrl-h",
+          "\b"
+        ]
+      ],
+      "ctrl-u": [
+        "vim::Literal",
+        [
+          "ctrl-i",
+          "\t"
+        ]
+      ],
+      "ctrl-n": [
+        "vim::Literal",
+        [
+          "ctrl-j",
+          "\n"
+        ]
+      ],
+      "ctrl-e": [
+        "vim::Literal",
+        [
+          "ctrl-k",
+          "\u000b"
+        ]
+      ],
+      "ctrl-i": [
+        "vim::Literal",
+        [
+          "ctrl-l",
+          "\f"
+        ]
+      ],
+      "ctrl-m": [
+        "vim::Literal",
+        [
+          "ctrl-m",
+          "\r"
+        ]
+      ],
+      "ctrl-k": [
+        "vim::Literal",
+        [
+          "ctrl-n",
+          "\u000e"
+        ]
+      ],
+      "ctrl-y": [
+        "vim::Literal",
+        [
+          "ctrl-o",
+          "\u000f"
+        ]
+      ],
+      "ctrl-;": [
+        "vim::Literal",
+        [
+          "ctrl-p",
+          "\u0010"
+        ]
+      ],
+      "ctrl-q": [
+        "vim::Literal",
+        [
+          "ctrl-q",
+          "\u0011"
+        ]
+      ],
+      "ctrl-p": [
+        "vim::Literal",
+        [
+          "ctrl-r",
+          "\u0012"
+        ]
+      ],
+      "ctrl-r": [
+        "vim::Literal",
+        [
+          "ctrl-s",
+          "\u0013"
+        ]
+      ],
+      "ctrl-g": [
+        "vim::Literal",
+        [
+          "ctrl-t",
+          "\u0014"
+        ]
+      ],
+      "ctrl-l": [
+        "vim::Literal",
+        [
+          "ctrl-u",
+          "\u0015"
+        ]
+      ],
+      "ctrl-v": [
+        "vim::Literal",
+        [
+          "ctrl-v",
+          "\u0016"
+        ]
+      ],
+      "ctrl-w": [
+        "vim::Literal",
+        [
+          "ctrl-w",
+          "\u0017"
+        ]
+      ],
+      "ctrl-x": [
+        "vim::Literal",
+        [
+          "ctrl-x",
+          "\u0018"
+        ]
+      ],
+      "ctrl-j": [
+        "vim::Literal",
+        [
+          "ctrl-y",
+          "\u0019"
+        ]
+      ],
+      "ctrl-z": [
+        "vim::Literal",
+        [
+          "ctrl-z",
+          "\u001a"
+        ]
+      ],
+      "ctrl-[": [
+        "vim::Literal",
+        [
+          "ctrl-[",
+          "\u001b"
+        ]
+      ],
+      "ctrl-\\": [
+        "vim::Literal",
+        [
+          "ctrl-\\",
+          "\u001c"
+        ]
+      ],
+      "ctrl-]": [
+        "vim::Literal",
+        [
+          "ctrl-]",
+          "\u001d"
+        ]
+      ],
+      "ctrl-^": [
+        "vim::Literal",
+        [
+          "ctrl-^",
+          "\u001e"
+        ]
+      ],
+      "ctrl-_": [
+        "vim::Literal",
+        [
+          "ctrl-_",
+          "\u001f"
+        ]
+      ],
+      "escape": [
+        "vim::Literal",
+        [
+          "escape",
+          "\u001b"
+        ]
+      ],
+      "enter": [
+        "vim::Literal",
+        [
+          "enter",
+          "\r"
+        ]
+      ],
+      "tab": [
+        "vim::Literal",
+        [
+          "tab",
+          "\t"
+        ]
+      ],
+      "backspace": [
+        "vim::Literal",
+        [
+          "backspace",
+          "\b"
+        ]
+      ],
+      "delete": [
+        "vim::Literal",
+        [
+          "delete",
+          "\u007f"
+        ]
+      ]
+    }
+  },
+  {
+    "context": "BufferSearchBar && !in_replace",
+    "bindings": {
+      "enter": "vim::SearchSubmit",
+      "escape": "buffer_search::Dismiss"
+    }
+  },
+  {
+    "context": "VimControl && !menu || !Editor && !Terminal",
+    "bindings": {
+      "ctrl-w": null,
+      "ctrl-w left": "workspace::ActivatePaneLeft",
+      "ctrl-w right": "workspace::ActivatePaneRight",
+      "ctrl-w up": "workspace::ActivatePaneUp",
+      "ctrl-w down": "workspace::ActivatePaneDown",
+      "ctrl-w ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-w ctrl-i": "workspace::ActivatePaneRight",
+      "ctrl-w ctrl-e": "workspace::ActivatePaneUp",
+      "ctrl-w ctrl-n": "workspace::ActivatePaneDown",
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w i": "workspace::ActivatePaneRight",
+      "ctrl-w e": "workspace::ActivatePaneUp",
+      "ctrl-w n": "workspace::ActivatePaneDown",
+      "ctrl-w shift-left": "workspace::SwapPaneLeft",
+      "ctrl-w shift-right": "workspace::SwapPaneRight",
+      "ctrl-w shift-up": "workspace::SwapPaneUp",
+      "ctrl-w shift-down": "workspace::SwapPaneDown",
+      "ctrl-w x": "workspace::SwapPaneAdjacent",
+      "ctrl-w ctrl-x": "workspace::SwapPaneAdjacent",
+      "ctrl-w shift-h": "workspace::MovePaneLeft",
+      "ctrl-w shift-i": "workspace::MovePaneRight",
+      "ctrl-w shift-e": "workspace::MovePaneUp",
+      "ctrl-w shift-n": "workspace::MovePaneDown",
+      "ctrl-w >": "vim::ResizePaneRight",
+      "ctrl-w <": "vim::ResizePaneLeft",
+      "ctrl-w -": "vim::ResizePaneDown",
+      "ctrl-w +": "vim::ResizePaneUp",
+      "ctrl-w _": "vim::MaximizePane",
+      "ctrl-w =": "vim::ResetPaneSizes",
+      "ctrl-w d g": "pane::ActivateNextItem",
+      "ctrl-w ctrl-d g": "pane::ActivateNextItem",
+      "ctrl-w d shift-g": "pane::ActivatePreviousItem",
+      "ctrl-w ctrl-d shift-g": "pane::ActivatePreviousItem",
+      "ctrl-w w": "workspace::ActivateNextPane",
+      "ctrl-w ctrl-w": "workspace::ActivateNextPane",
+      "ctrl-w ;": "workspace::ActivatePreviousPane",
+      "ctrl-w ctrl-;": "workspace::ActivatePreviousPane",
+      "ctrl-w shift-w": "workspace::ActivatePreviousPane",
+      "ctrl-w ctrl-shift-w": "workspace::ActivatePreviousPane",
+      "ctrl-w ctrl-v": "pane::SplitVertical",
+      "ctrl-w v": "pane::SplitVertical",
+      "ctrl-w shift-r": "pane::SplitHorizontal",
+      "ctrl-w ctrl-r": "pane::SplitHorizontal",
+      "ctrl-w r": "pane::SplitHorizontal",
+      "ctrl-w ctrl-c": "pane::CloseActiveItem",
+      "ctrl-w c": "pane::CloseActiveItem",
+      "ctrl-w ctrl-q": "pane::CloseActiveItem",
+      "ctrl-w q": "pane::CloseActiveItem",
+      "ctrl-w ctrl-a": "pane::CloseAllItems",
+      "ctrl-w a": "pane::CloseAllItems",
+      "ctrl-w ctrl-y": "workspace::CloseInactiveTabsAndPanes",
+      "ctrl-w y": "workspace::CloseInactiveTabsAndPanes",
+      "ctrl-w ctrl-k": "workspace::NewFileSplitHorizontal",
+      "ctrl-w k": "workspace::NewFileSplitHorizontal",
+      "d g": "vim::GoToTab",
+      "d shift-g": "vim::GoToPreviousTab"
+    }
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      ":": "command_palette::Toggle",
+      "d /": "pane::DeploySearch",
+      "] b": "pane::ActivateNextItem",
+      "[ b": "pane::ActivatePreviousItem",
+      "] shift-b": "pane::ActivateLastItem",
+      "[ shift-b": [
+        "pane::ActivateItem",
+        0
+      ]
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      ":": "command_palette::Toggle",
+      "%": "project_panel::NewFile",
+      "/": "project_panel::NewSearchInDirectory",
+      "s": "project_panel::NewDirectory",
+      "enter": "project_panel::OpenPermanent",
+      "escape": "vim::ToggleProjectPanelFocus",
+      "h": "project_panel::CollapseSelectedEntry",
+      "n": "vim::MenuSelectNext",
+      "e": "vim::MenuSelectPrevious",
+      "down": "vim::MenuSelectNext",
+      "up": "vim::MenuSelectPrevious",
+      "i": "project_panel::ExpandSelectedEntry",
+      "shift-s": "project_panel::Delete",
+      "shift-p": "project_panel::Rename",
+      "g": "project_panel::OpenPermanent",
+      "v": "project_panel::OpenSplitVertical",
+      "y": "project_panel::OpenSplitHorizontal",
+      ";": "project_panel::Open",
+      "x": "project_panel::RevealInFileManager",
+      "r": "workspace::OpenWithSystem",
+      "z s": "project_panel::CompareMarkedFiles",
+      "] c": "project_panel::SelectNextGitEntry",
+      "[ c": "project_panel::SelectPrevGitEntry",
+      "] s": "project_panel::SelectNextDiagnostic",
+      "[ s": "project_panel::SelectPrevDiagnostic",
+      "}": "project_panel::SelectNextDirectory",
+      "{": "project_panel::SelectPrevDirectory",
+      "shift-d": "menu::SelectLast",
+      "d d": "menu::SelectFirst",
+      "-": "project_panel::SelectParent",
+      "ctrl-l": "project_panel::ScrollUp",
+      "ctrl-s": "project_panel::ScrollDown",
+      "z g": "project_panel::ScrollCursorTop",
+      "z z": "project_panel::ScrollCursorCenter",
+      "z b": "project_panel::ScrollCursorBottom",
+      "0": [
+        "vim::Number",
+        0
+      ],
+      "1": [
+        "vim::Number",
+        1
+      ],
+      "2": [
+        "vim::Number",
+        2
+      ],
+      "3": [
+        "vim::Number",
+        3
+      ],
+      "4": [
+        "vim::Number",
+        4
+      ],
+      "5": [
+        "vim::Number",
+        5
+      ],
+      "6": [
+        "vim::Number",
+        6
+      ],
+      "7": [
+        "vim::Number",
+        7
+      ],
+      "8": [
+        "vim::Number",
+        8
+      ],
+      "9": [
+        "vim::Number",
+        9
+      ]
+    }
+  },
+  {
+    "context": "OutlinePanel && not_editing",
+    "bindings": {
+      "h": "outline_panel::CollapseSelectedEntry",
+      "n": "vim::MenuSelectNext",
+      "e": "vim::MenuSelectPrevious",
+      "down": "vim::MenuSelectNext",
+      "up": "vim::MenuSelectPrevious",
+      "i": "outline_panel::ExpandSelectedEntry",
+      "shift-d": "menu::SelectLast",
+      "d d": "menu::SelectFirst",
+      "-": "outline_panel::SelectParent",
+      "enter": "editor::ToggleFocus",
+      "/": "menu::Cancel",
+      "ctrl-l": "outline_panel::ScrollUp",
+      "ctrl-s": "outline_panel::ScrollDown",
+      "z g": "outline_panel::ScrollCursorTop",
+      "z z": "outline_panel::ScrollCursorCenter",
+      "z b": "outline_panel::ScrollCursorBottom",
+      "0": [
+        "vim::Number",
+        0
+      ],
+      "1": [
+        "vim::Number",
+        1
+      ],
+      "2": [
+        "vim::Number",
+        2
+      ],
+      "3": [
+        "vim::Number",
+        3
+      ],
+      "4": [
+        "vim::Number",
+        4
+      ],
+      "5": [
+        "vim::Number",
+        5
+      ],
+      "6": [
+        "vim::Number",
+        6
+      ],
+      "7": [
+        "vim::Number",
+        7
+      ],
+      "8": [
+        "vim::Number",
+        8
+      ],
+      "9": [
+        "vim::Number",
+        9
+      ]
+    }
+  },
+  {
+    "context": "OutlinePanel && editing",
+    "bindings": {
+      "enter": "menu::Cancel"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList",
+    "use_key_equivalents": true,
+    "bindings": {
+      "e": "menu::SelectPrevious",
+      "n": "menu::SelectNext",
+      "d d": "menu::SelectFirst",
+      "shift-d": "menu::SelectLast",
+      "d t": "menu::Confirm",
+      "u": "git_panel::FocusEditor",
+      "x": "git::ToggleStaged",
+      "shift-x": "git::StageAll",
+      "d x": "git::StageRange",
+      "shift-l": "git::UnstageAll"
+    }
+  },
+  {
+    "context": "Editor && mode == auto_height && VimControl",
+    "bindings": {
+      "/": null,
+      "?": null,
+      "#": null,
+      "*": null,
+      "k": null,
+      "shift-k": null
+    }
+  },
+  {
+    "context": "Picker > Editor",
+    "bindings": {
+      "ctrl-h": "editor::Backspace",
+      "ctrl-l": "editor::DeleteToBeginningOfLine",
+      "ctrl-w": "editor::DeleteToPreviousWordStart",
+      "ctrl-;": "menu::SelectPrevious",
+      "ctrl-k": "menu::SelectNext"
+    }
+  },
+  {
+    "context": "GitCommit > Editor && VimControl && vim_mode == normal",
+    "bindings": {
+      "ctrl-c": "menu::Cancel",
+      "escape": "menu::Cancel"
+    }
+  },
+  {
+    "context": "Editor && edit_prediction && edit_prediction_mode == eager && !showing_completions",
+    "bindings": {
+      "tab": "editor::AcceptEditPrediction"
+    }
+  },
+  {
+    "context": "MessageEditor > Editor && VimControl",
+    "bindings": {
+      "enter": "agent::Chat"
+    }
+  },
+  {
+    "context": "SettingsWindow > NavigationMenu && !search",
+    "bindings": {
+      "i": "settings_editor::ExpandNavEntry",
+      "h": "settings_editor::CollapseNavEntry",
+      "e": "settings_editor::FocusPreviousNavEntry",
+      "n": "settings_editor::FocusNextNavEntry",
+      "d d": "settings_editor::FocusFirstNavEntry",
+      "shift-d": "settings_editor::FocusLastNavEntry"
+    }
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "ctrl-l": "markdown::ScrollPageUp",
+      "ctrl-s": "markdown::ScrollPageDown",
+      "ctrl-j": "markdown::ScrollUp",
+      "ctrl-f": "markdown::ScrollDown",
+      "d d": "markdown::ScrollToTop",
+      "shift-d": "markdown::ScrollToBottom"
+    }
+  },
+  {
+    "context": "FileHistoryView",
+    "bindings": {
+      "n": "menu::SelectNext",
+      "e": "menu::SelectPrevious",
+      "d d": "menu::SelectFirst",
+      "shift-d": "menu::SelectLast"
+    }
+  },
+  {
+    "context": "NotebookEditor > Editor && VimControl && vim_mode == normal",
+    "bindings": {
+      "n": "notebook::NotebookMoveDown",
+      "e": "notebook::NotebookMoveUp"
+    }
+  },
+  {
+    "context": "ThreadsSidebar && !Editor",
+    "bindings": {
+      "n": "menu::SelectNext",
+      "e": "menu::SelectPrevious",
+      "h": "menu::SelectParent",
+      "i": "menu::SelectChild",
+      "d d": "menu::SelectFirst",
+      "shift-d": "menu::SelectLast",
+      "/": "agents_sidebar::FocusSidebarFilter",
+      "z a": "editor::ToggleFold",
+      "z c": "menu::SelectParent",
+      "z y": "menu::SelectChild",
+      "z shift-m": "editor::FoldAll",
+      "z shift-p": "editor::UnfoldAll"
+    }
+  },
+  {
+    "context": "ThreadsSidebar > Editor && VimControl && vim_mode == normal",
+    "bindings": {
+      "n": "editor::MoveDown",
+      "e": "editor::MoveUp",
+      "/": "vim::SwitchToInsertMode",
+      "escape": "menu::Cancel",
+      "enter": "editor::Newline"
+    }
+  }
+]
